@@ -1,36 +1,38 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+The app is a support-system that handles
+
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+either git clone (repository) or just download the zip file and unzip it.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Navigate into the project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+cd support-system
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Install dependencies
 
-## Learn More
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Create a postgreSQL database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Install [docker](https://www.docker.com/products/docker-desktop/) and then open the terminal and run:
+- docker --version
+- docker compose version
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If both show versioninformation you've installed it correctly.
 
-## Deploy on Vercel
+The compose.yaml should already exist in the projects root directory, it's where the postgreSQL image and info is. You can change the username, password and database name to whatever you want.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+In the root directory, open the terminal and run:
+- docker compose up -d
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This starts postgreSQL and it runs in docker. To make sure it has been started, you can run the command:
+- docker compose ps
+
+This will show the postgreSQL container.
+
+to stop the container, run:
+- docker compose down
