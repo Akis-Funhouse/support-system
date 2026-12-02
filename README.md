@@ -35,7 +35,7 @@ The compose.yaml should already exist in the projects root directory, it's where
 In the root directory, open the terminal and run:
 - docker compose up -d
 
-This starts postgreSQL and it runs in docker. To make sure it has been started, you can run the command:
+This starts *postgreSQL* and it runs in docker. To make sure it has been started, you can run the command:
 - docker compose ps
 
 This will show the postgreSQL container.
