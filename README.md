@@ -25,7 +25,8 @@ This app is a ticket support-system where a user can create a ticket to request 
 
 Before cloning, make sure your computer has a compatible node.js version and that you have a postgreSQL database. The instructions do go through the process of making one with docker if you don't have one. There is a compose.yaml file already in the root directory, so if you do already have a postgreSQL database ready, make sure everything matches up. Remember to also create a .env file and copy paste whats in the .env.example into there and change the USERNAME, PASSWORD and DATABASE_NAME accordingly.
 Of course everything goes into detail the further you scroll down.
-**IMPORTANT!** Make sure to follow the drizzle-kit instructions thoroughly and follow them accordingly. otherwise the project will not work.
+
+- **IMPORTANT!** Make sure to follow the drizzle-kit instructions thoroughly and follow them accordingly. otherwise the project will not work.
 
 ##
 
