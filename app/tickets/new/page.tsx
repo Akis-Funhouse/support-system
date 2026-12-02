@@ -42,7 +42,6 @@ export default async function NewTicketPage({
     <main className="min-h-screen bg-muted/40 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-3xl">
 
-        {/* Tillbaka */}
         <div className="mb-6">
           <Button variant="ghost" className="-ml-3">
             <Link href="/tickets">
@@ -51,7 +50,6 @@ export default async function NewTicketPage({
           </Button>
         </div>
 
-        {/* Sidhuvud */}
         <div className="mb-8">
           <Badge variant="secondary" className="mb-3">
             IT Department
@@ -67,7 +65,6 @@ export default async function NewTicketPage({
           </p>
         </div>
 
-        {/* Formulär */}
         <Card className="border-0 shadow-md">
 
           <CardHeader className="border-b pb-6">
@@ -83,7 +80,6 @@ export default async function NewTicketPage({
 
           <CardContent className="pt-6">
 
-            {/* Felmeddelande */}
             {error && (
               <div
                 role="alert"
@@ -103,7 +99,6 @@ export default async function NewTicketPage({
 
             <form action={createTicket} className="space-y-7">
 
-              {/* Title */}
               <div className="space-y-2">
                 <label
                   htmlFor="title"
@@ -126,7 +121,6 @@ export default async function NewTicketPage({
                 </p>
               </div>
 
-              {/* Description */}
               <div className="space-y-2">
                 <label
                   htmlFor="description"
@@ -150,10 +144,8 @@ export default async function NewTicketPage({
                 </p>
               </div>
 
-              {/* Separering */}
               <div className="border-t" />
 
-              {/* User */}
               <div className="space-y-2">
                 <label
                   htmlFor="userId"
@@ -187,7 +179,6 @@ export default async function NewTicketPage({
                 </p>
               </div>
 
-              {/* Category */}
               <div className="space-y-2">
                 <label
                   htmlFor="categoryId"
@@ -221,7 +212,6 @@ export default async function NewTicketPage({
                 </p>
               </div>
 
-              {/* Knappar */}
               <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
 
                 <Button
@@ -246,7 +236,6 @@ export default async function NewTicketPage({
           </CardContent>
         </Card>
 
-        {/* Information längst ner */}
         <p className="mt-6 text-center text-xs text-muted-foreground">
           Need help? Contact your IT support team.
         </p>

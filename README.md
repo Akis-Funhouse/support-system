@@ -1,6 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+##
 
-The app is a support-system where a user can create a ticket to request help with hardware, software and network.
+The app is a support-system where a user can create a ticket to request help with hardware, software and network. It works great for those in IT that needs a simple support system to manage user tickets along with a simple comment section to comment on current issues and progress on the ticket.
 
 ### whats used
 
@@ -62,7 +62,7 @@ This will show the **postgreSQL container**.
 to stop the container, run:
 - **docker compose down**
 
-***IMPORTANT! ALWAYS MAKE SURE DOCKER IS RUNNING WHILE YOU'RE CONFIGURING EVERYTHING AND WHEN YOU RUN THE APP***
+**IMPORTANT! ALWAYS MAKE SURE DOCKER IS RUNNING WHILE YOU'RE CONFIGURING EVERYTHING AND WHEN YOU RUN THE APP**
 
 ##
 
@@ -76,7 +76,7 @@ In the project there should be a directory called **db** with the file **schema.
 
 This generates and migrates everything in the schema into the database itself.
 
-Drizzle has a tool called **Drizzle studio**. This allows you to actually look at the contents of your database through a website. To enter it, open your terminal in your root directory and run:
+Drizzle has a tool called **Drizzle studio**. This allows you to look at the contents of your database through a website. To enter it, open your terminal in your root directory and run:
 - **npx drizzle-kit studio**
 
 Open the address thats given in the terminal. On the website you can add your own data, change data etc.

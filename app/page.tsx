@@ -23,7 +23,6 @@ export default async function ItSystem() {
     <main className="min-h-screen bg-muted/40 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-5xl">
 
-        {/* Sidhuvud */}
         <div className="mb-8">
           <Badge variant="secondary" className="mb-3">
             IT Department
@@ -39,10 +38,8 @@ export default async function ItSystem() {
           </p>
         </div>
 
-        {/* Huvudkort */}
         <div className="mb-10 grid gap-4 md:grid-cols-2">
 
-          {/* Support */}
           <Card className="border-0 shadow-md">
             <CardHeader className="space-y-2">
               <div className="flex items-center justify-between">
@@ -77,7 +74,6 @@ export default async function ItSystem() {
             </CardContent>
           </Card>
 
-          {/* Users */}
           <Card className="border-0 shadow-md">
             <CardHeader className="space-y-2">
               <div className="flex items-center justify-between">
@@ -111,7 +107,6 @@ export default async function ItSystem() {
 
         </div>
 
-        {/* Användarlista */}
         <section>
           <div className="mb-5">
             <h2 className="text-2xl font-bold tracking-tight">

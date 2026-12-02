@@ -67,7 +67,6 @@ export default async function TicketPage({
     <main className="min-h-screen bg-muted/40 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-5xl">
 
-        {/* Tillbaka */}
         <div className="mb-6">
           <Button variant="ghost" className="-ml-3">
             <Link href="/tickets">
@@ -76,7 +75,6 @@ export default async function TicketPage({
           </Button>
         </div>
 
-        {/* Sidhuvud */}
         <div className="mb-8">
           <Badge variant="secondary" className="mb-3">
             IT Department
@@ -118,10 +116,8 @@ export default async function TicketPage({
 
         <div className="grid gap-6 lg:grid-cols-3">
 
-          {/* Vänster kolumn */}
           <div className="space-y-6 lg:col-span-2">
 
-            {/* Beskrivning */}
             <Card className="border-0 shadow-md">
               <CardHeader>
                 <CardTitle className="text-xl">
@@ -140,7 +136,6 @@ export default async function TicketPage({
               </CardContent>
             </Card>
 
-            {/* Kommentarer */}
             <Card className="border-0 shadow-md">
               <CardHeader>
                 <CardTitle className="text-xl">
@@ -154,7 +149,6 @@ export default async function TicketPage({
 
               <CardContent className="space-y-6">
 
-                {/* Befintliga kommentarer */}
                 {allComments.length === 0 ? (
                   <div className="rounded-lg border border-dashed bg-muted/20 px-4 py-10 text-center">
                     <h3 className="font-semibold">
@@ -192,7 +186,6 @@ export default async function TicketPage({
 
                 <Separator />
 
-                {/* Lägg till kommentar */}
                 <div className="space-y-4">
                   <div>
                     <h3 className="font-semibold">
@@ -234,10 +227,8 @@ export default async function TicketPage({
             </Card>
           </div>
 
-          {/* Höger kolumn */}
           <div className="space-y-6">
 
-            {/* Ärendeinformation */}
             <Card className="border-0 shadow-md">
               <CardHeader>
                 <CardTitle className="text-lg">
@@ -304,7 +295,6 @@ export default async function TicketPage({
               </CardContent>
             </Card>
 
-            {/* Uppdatera status */}
             <Card className="border-0 shadow-md">
               <CardHeader>
                 <CardTitle className="text-lg">
@@ -357,7 +347,6 @@ export default async function TicketPage({
           </div>
         </div>
 
-        {/* Tillbaka längst ner */}
         <div className="mt-8 border-t pt-6">
           <Button variant="outline">
             <Link href="/tickets">

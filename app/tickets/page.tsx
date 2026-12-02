@@ -49,7 +49,6 @@ export default async function TicketsPage() {
     <main className="min-h-screen bg-muted/40 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-5xl">
 
-        {/* Sidhuvud */}
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Badge variant="secondary" className="mb-3">
@@ -72,7 +71,6 @@ export default async function TicketsPage() {
           </Button>
         </div>
 
-        {/* Statistik */}
         <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
           <Card className="border-0 shadow-sm">
@@ -125,7 +123,6 @@ export default async function TicketsPage() {
 
         </div>
 
-        {/* Ärendelista */}
         <section>
           <div className="mb-5">
             <h2 className="text-2xl font-bold tracking-tight">
@@ -258,7 +255,6 @@ export default async function TicketsPage() {
           )}
         </section>
 
-        {/* Tillbaka */}
         <div className="mt-8 border-t pt-6">
           <Button variant="outline">
             <Link href="/">
