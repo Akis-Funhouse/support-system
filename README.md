@@ -6,17 +6,21 @@ The app is a support-system that handles
 
 ### 1. Clone the repository
 
-##
-
 either git clone (repository) or just download the zip file and unzip it.
+
+##
 
 ### 2. Navigate into the project
 
 cd support-system
 
+##
+
 ### 3. Install dependencies
 
 npm install
+
+##
 
 ### 4. Create a postgreSQL database
 
@@ -38,3 +42,5 @@ This will show the postgreSQL container.
 
 to stop the container, run:
 - docker compose down
+
+##
