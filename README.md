@@ -6,6 +6,8 @@ The app is a support-system that handles
 
 ### 1. Clone the repository
 
+##
+
 either git clone (repository) or just download the zip file and unzip it.
 
 ### 2. Navigate into the project
