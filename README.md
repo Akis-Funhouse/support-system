@@ -1,6 +1,25 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-The app is a support-system that handles
+The app is a support-system where a user can create a ticket to request help with hardware, software and network.
+
+### whats used
+
+- Next.js with react and typescript
+- Tailwind CSS with Shadcn/ui
+- postgreSQL
+- Drizzle-kit
+- docker
+
+##
+
+### Functions
+
+- You can create a ticket, give it a title, description, who reported it and then the category
+- At / you can view the registered users, get to create a ticket or to view all tickets
+- At /ticket you can look at all of the tickets created. You can click on a ticket to check its information, along with updating its status to Open, In progress or Resolved
+- you can comment on a ticket, and it'll only show up for the ticket you commented on
+
+##
 
 ## Getting Started
 
@@ -43,4 +62,34 @@ This will show the **postgreSQL container**.
 to stop the container, run:
 - **docker compose down**
 
+***IMPORTANT! ALWAYS MAKE SURE DOCKER IS RUNNING WHILE YOU'RE CONFIGURING EVERYTHING AND WHEN YOU RUN THE APP***
+
 ##
+
+### 5. configurating Drizzle
+
+Add the line of code thats in your **.env.example** into your actual **.env** file, remember to change the USERNAME, PASSWORD and DATABASE_NAME to what it says in **compose.yaml**, otherwise it wont work at all. Everything else needed already exists within' the root directory.
+
+In the project there should be a directory called **db** with the file **schema.ts**, this is where your database tables and columns are. to generate and migrate them into the database, run:
+- **npx drizzle-kit generate**
+- **npx drizzle-kit migrate**
+
+This generates and migrates everything in the schema into the database itself.
+
+Drizzle has a tool called **Drizzle studio**. This allows you to actually look at the contents of your database through a website. To enter it, open your terminal in your root directory and run:
+- **npx drizzle-kit studio**
+
+Open the address thats given in the terminal. On the website you can add your own data, change data etc.
+
+##
+
+### 6. running the app
+
+To start the app, run:
+- **npm run dev**
+
+to build the app and then run it in production mode, run:
+
+- **npm run build**
+- **npm run start**
+
