@@ -1,6 +1,6 @@
 ##
 
-The app is a support-system where a user can create a ticket to request help with hardware, software and network. It works great for those in IT that needs a simple support system to manage user tickets along with a simple comment section to comment on current issues and progress on the ticket.
+This app is a ticket support-system where a user can create a ticket to request help with hardware, software and network. It works great for those in IT that needs a simple support system to manage user tickets along with a simple comment section to comment on current issues and progress on the ticket.
 
 ### whats used
 
@@ -92,4 +92,6 @@ to build the app and then run it in production mode, run:
 
 - **npm run build**
 - **npm run start**
+
+##
 
