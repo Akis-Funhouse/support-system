@@ -37,7 +37,7 @@ cd support-system
 
 ### 3. Install dependencies
 
-npm install
+npm install or npm ci
 
 ##
 
