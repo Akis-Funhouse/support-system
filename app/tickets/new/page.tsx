@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 import { db } from "@/db";
-import { categories } from "@/db/schema";
+import { categories, users } from "@/db/schema";
 import { createTicket } from "./actions";
 
 import { Button } from "@/components/ui/button";
@@ -41,6 +41,7 @@ export default async function NewTicketPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const allCategories = await db.select().from(categories);
+  const allUsers = await db.select().from(users);
   const { error } = await searchParams;
 
   return (
@@ -50,12 +51,12 @@ export default async function NewTicketPage({
         {/* Back navigation */}
         <div className="mb-8">
           <Button
-            variant="ghost"
-            className="-ml-3 text-muted-foreground hover:text-foreground"
+            variant="outline"
+            className="h-11 sm:min-w-40"
           >
+            <ArrowLeft className="h-4 w-4" />
             <Link href="/tickets">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to tickets
+              Back to ticket dashboard
             </Link>
           </Button>
         </div>
@@ -119,7 +120,9 @@ export default async function NewTicketPage({
                   <p className="mt-1 text-destructive/90">
                     {error === "missing"
                       ? "Please fill in all fields."
-                      : "Please select valid users and categories."}
+                      : error === "user"
+                      ? "The selected user does not exist. Please select an existing user."
+                      : "Please select a valid user and category."}
                   </p>
                 </div>
               </div>
@@ -149,6 +152,7 @@ export default async function NewTicketPage({
                     type="text"
                     name="title"
                     required
+                    maxLength={200}
                     placeholder="e.g. Cannot connect to Wi-Fi"
                     className="h-11 bg-background"
                   />
@@ -194,7 +198,7 @@ export default async function NewTicketPage({
                   <Select name="categoryId" required>
                     <SelectTrigger
                       id="categoryId"
-                      className="h-11 w-full bg-background"
+                      className="h-11 w-full bg-background cursor-pointer"
                     >
                       <SelectValue placeholder="Select a category" />
                     </SelectTrigger>
@@ -204,6 +208,7 @@ export default async function NewTicketPage({
                         <SelectItem
                           key={category.id}
                           value={String(category.id)}
+                          className="cursor-pointer"
                         >
                           {category.name}
                         </SelectItem>
@@ -228,57 +233,43 @@ export default async function NewTicketPage({
                   </h3>
                 </div>
 
-                <div className="rounded-lg border bg-muted/30 p-4">
-                  <div className="flex gap-2">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                {/* Existing user */}
+                <div className="space-y-2">
+                  <label htmlFor="userId" className="text-sm font-medium">
+                    Registered User <span className="text-destructive">*</span>
+                  </label>
 
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      Provide your contact details so the IT support
-                      team knows who submitted this request.
+                  <Select name="userId" required>
+                    <SelectTrigger
+                      id="userId"
+                      className="h-11 w-full bg-background cursor-pointer"
+                    >
+                      <SelectValue placeholder="Select an existing user" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                      {allUsers.map((user) => (
+                        <SelectItem
+                          key={user.id}
+                          value={String(user.id)}
+                          className="cursor-pointer"
+                        >
+                          {user.name} ({user.email})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  <p className="text-xs text-muted-foreground">
+                    Select the person reporting this issue.
+                  </p>
+
+                  {allUsers.length === 0 && (
+                    <p className="text-sm text-destructive">
+                      No registered users found. A user must be
+                      registered before creating a ticket.
                     </p>
-                  </div>
-                </div>
-
-                {/* Name */}
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium">
-                    Full Name <span className="text-destructive">*</span>
-                  </label>
-
-                  <Input
-                    id="name"
-                    type="text"
-                    name="name"
-                    required
-                    maxLength={50}
-                    placeholder="e.g. John Smith"
-                    className="h-11 bg-background"
-                  />
-
-                  <p className="text-xs text-muted-foreground">
-                    Enter your first and last name.
-                  </p>
-                </div>
-
-                {/* Email */}
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium">
-                    Email Address <span className="text-destructive">*</span>
-                  </label>
-
-                  <Input
-                    id="email"
-                    type="email"
-                    name="email"
-                    required
-                    maxLength={255}
-                    placeholder="your.name@example.com"
-                    className="h-11 bg-background"
-                  />
-
-                  <p className="text-xs text-muted-foreground">
-                    We'll use this email to contact you about your ticket.
-                  </p>
+                  )}
                 </div>
 
               </section>
@@ -287,17 +278,9 @@ export default async function NewTicketPage({
               <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
 
                 <Button
-                  variant="outline"
-                  className="h-11 sm:min-w-32"
-                >
-                  <Link href="/tickets">
-                    Cancel
-                  </Link>
-                </Button>
-
-                <Button
                   type="submit"
-                  className="h-11 sm:min-w-40"
+                  disabled={allUsers.length === 0}
+                  className="h-11 sm:min-w-40 cursor-pointer"
                 >
                   <Ticket className="mr-2 h-4 w-4" />
                   Create Ticket

@@ -5,6 +5,8 @@ import { eq, desc } from "drizzle-orm";
 
 import Link from "next/link";
 
+import { deleteTicket } from "./actions";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 
 import {
   ArrowRight,
+  ArrowLeft,
   Ticket,
   Plus,
   Headset,
@@ -28,6 +31,7 @@ import {
   Tag,
   ClipboardList,
   Inbox,
+  Trash2,
 } from "lucide-react";
 
 export const instant = false;
@@ -84,6 +88,7 @@ export default async function TicketsPage() {
             </div>
 
             <Button className="h-11 shrink-0">
+              <Plus className="h-4 w-4"/>
               <Link href="/tickets/new">
                 Create New Ticket
               </Link>
@@ -216,10 +221,6 @@ export default async function TicketsPage() {
                 Recently reported support issues.
               </p>
             </div>
-
-            <Badge variant="outline" className="w-fit">
-              {allTickets.length} Total Tickets
-            </Badge>
           </div>
 
           {/* Empty state */}
@@ -242,7 +243,6 @@ export default async function TicketsPage() {
 
                 <Button className="mt-6 h-11">
                   <Link href="/tickets/new">
-                    <Plus className="mr-2 h-4 w-4" />
                     Create New Ticket
                   </Link>
                 </Button>
@@ -272,12 +272,12 @@ export default async function TicketsPage() {
                     : "outline";
 
                 return (
-                  <Link
-                    href={`/tickets/${ticket.id}`}
+                  <Card
                     key={ticket.id}
-                    className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="overflow-hidden border shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    <Card className="overflow-hidden border shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring">
+
+                    {/* Clickable ticket information */}
 
                       <CardHeader className="border-b bg-background px-5 py-5 sm:px-6">
 
@@ -317,68 +317,96 @@ export default async function TicketsPage() {
 
                       </CardHeader>
 
-                      <CardContent className="bg-card px-5 py-5 sm:px-6">
+                    {/* Ticket details and actions */}
+                    <CardContent className="bg-card px-5 py-5 sm:px-6">
 
-                        <div className="grid gap-5 sm:grid-cols-3">
+                      <div className="grid gap-5 sm:grid-cols-3">
 
-                          {/* Category */}
-                          <div className="space-y-1.5">
-                            <div className="flex items-center gap-2 text-muted-foreground">
-                              <Tag className="h-3.5 w-3.5" />
+                        {/* Category */}
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2 text-muted-foreground">
+                            <Tag className="h-3.5 w-3.5" />
 
-                              <p className="text-xs font-medium uppercase tracking-wide">
-                                Category
-                              </p>
-                            </div>
-
-                            <p className="text-sm font-medium">
-                              {ticket.categoryName}
+                            <p className="text-xs font-medium uppercase tracking-wide">
+                              Category
                             </p>
                           </div>
 
-                          {/* Reporter */}
-                          <div className="space-y-1.5">
-                            <div className="flex items-center gap-2 text-muted-foreground">
-                              <UserRound className="h-3.5 w-3.5" />
-
-                              <p className="text-xs font-medium uppercase tracking-wide">
-                                Reported By
-                              </p>
-                            </div>
-
-                            <p className="text-sm font-medium">
-                              {ticket.userName}
-                            </p>
-                          </div>
-
-                          {/* Created */}
-                          <div className="space-y-1.5">
-                            <div className="flex items-center gap-2 text-muted-foreground">
-                              <CalendarDays className="h-3.5 w-3.5" />
-
-                              <p className="text-xs font-medium uppercase tracking-wide">
-                                Created
-                              </p>
-                            </div>
-
-                            <p className="text-sm font-medium">
-                              {ticket.createdAt.toLocaleString("sv-SE")}
-                            </p>
-                          </div>
-
+                          <p className="text-sm font-medium">
+                            {ticket.categoryName}
+                          </p>
                         </div>
 
-                        <div className="mt-5 flex items-center justify-end border-t pt-4">
-                          <span className="flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary">
+                        {/* Reporter */}
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2 text-muted-foreground">
+                            <UserRound className="h-3.5 w-3.5" />
+
+                            <p className="text-xs font-medium uppercase tracking-wide">
+                              Reported By
+                            </p>
+                          </div>
+
+                          <p className="text-sm font-medium">
+                            {ticket.userName}
+                          </p>
+                        </div>
+
+                        {/* Created */}
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2 text-muted-foreground">
+                            <CalendarDays className="h-3.5 w-3.5" />
+
+                            <p className="text-xs font-medium uppercase tracking-wide">
+                              Created
+                            </p>
+                          </div>
+
+                          <p className="text-sm font-medium">
+                            {ticket.createdAt.toLocaleString("sv-SE")}
+                          </p>
+                        </div>
+
+                      </div>
+
+                      {/* Ticket actions */}
+                      <div className="mt-5 flex flex-col-reverse gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
+
+                        {/* View ticket */}
+                        <Button
+                          variant="outline"
+                          size="lg"
+                          className="w-full sm:w-auto"
+                        >
+                          <Link href={`/tickets/${ticket.id}`}>
                             View Ticket
-                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                          </span>
-                        </div>
+                          </Link>
+                          <ArrowRight className="ml-0.5 h-4 w-4" />
+                        </Button>
 
-                      </CardContent>
+                        {/* Delete ticket */}
+                        <form action={deleteTicket}>
+                          <input
+                            type="hidden"
+                            name="ticketId"
+                            value={ticket.id}
+                          />
 
-                    </Card>
-                  </Link>
+                          <Button
+                            type="submit"
+                            variant="destructive"
+                            size="lg"
+                            className="w-full sm:w-auto cursor-pointer"
+                          >
+                            <Trash2 className="ml-0.5 h-4 w-4" />
+                            Delete Ticket
+                          </Button>
+                        </form>
+
+                      </div>
+
+                    </CardContent>
+                  </Card>
                 );
               })}
 
@@ -394,6 +422,7 @@ export default async function TicketsPage() {
             variant="outline"
             className="h-11 sm:min-w-32"
           >
+            <ArrowLeft className="h-4 w-4"/>
             <Link href="/">
               Back to Dashboard
             </Link>

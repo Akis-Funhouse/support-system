@@ -1,7 +1,11 @@
 
 import { db } from "@/db";
 import { tickets, users, categories, comments } from "@/db/schema";
-import { updateTicketStatus, createComment } from "./actions";
+import {
+  updateTicketStatus,
+  createComment,
+  deleteComment,
+} from "./actions";
 
 import { eq, asc } from "drizzle-orm";
 import { notFound } from "next/navigation";
@@ -32,6 +36,7 @@ import {
   ClipboardList,
   Send,
   Clock,
+  Trash2,
 } from "lucide-react";
 
 export const instant = false;
@@ -99,12 +104,12 @@ export default async function TicketPage({
         {/* Back navigation */}
         <div className="mb-8">
           <Button
-            variant="ghost"
-            className="-ml-3 text-muted-foreground hover:text-foreground"
+            variant="outline"
+            className="h-11 sm:min-w-32"
           >
+            <ArrowLeft className="h-4 w-4" />
             <Link href="/tickets">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to tickets
+              Back to Ticket Dashboard
             </Link>
           </Button>
         </div>
@@ -308,18 +313,52 @@ export default async function TicketPage({
                       key={comment.id}
                       className="rounded-lg border bg-background p-4"
                     >
+
+                      {/* Comment header */}
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+
                         <Badge variant="outline" className="gap-1.5">
                           <MessageSquare className="h-3 w-3" />
                           Comment
                         </Badge>
 
-                        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                          <Clock className="h-3 w-3" />
-                          {comment.createdAt.toLocaleString("sv-SE")}
-                        </span>
+                        <div className="flex flex-wrap items-cnter gap-3">
+
+                          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                            <Clock className="h-3 w-3" />
+                            {comment.createdAt.toLocaleString("sv-SE")}
+                          </span>
+                          
+                          {/* Delete comment */}
+                          <form action={deleteComment}>
+                            <input
+                            type="hidden"
+                            name="commentId"
+                            value={comment.id}
+                            />
+
+                            <input
+                            type="hidden"
+                            name="ticketId"
+                            value={ticket.id}
+                            />
+
+                            <Button
+                            type="submit"
+                            variant="outline"
+                            size="sm"
+                            className="h-8 gap-1.5 text-destructive hover:bg-red-300 hover:text-destructive bg-red-100 cursor-pointer"
+                            >
+
+                              <Trash2 className="h-3.5 w-3.5" />
+                              Delete
+                            </Button>
+                          </form>
+
+                        </div>
                       </div>
 
+                      {/* Comment content */}
                       <p className="whitespace-pre-wrap text-sm leading-7">
                         {comment.content}
                       </p>
@@ -336,7 +375,7 @@ export default async function TicketPage({
             <section className="space-y-5">
 
               <div className="flex items-center gap-2 border-b pb-3">
-                <Send className="h-4 w-4 text-primary" />
+                <Send className="h-4 w-4 text-primary cursor-pointer" />
 
                 <h3 className="text-sm font-semibold">
                   Add a Comment
@@ -363,7 +402,7 @@ export default async function TicketPage({
                 />
 
                 <div className="flex justify-end">
-                  <Button type="submit" className="h-11">
+                  <Button type="submit" className="h-11 cursor-pointer">
                     <Send className="mr-2 h-4 w-4" />
                     Add Comment
                   </Button>
@@ -413,9 +452,9 @@ export default async function TicketPage({
                   id="status"
                   name="status"
                   defaultValue={status}
-                  className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                  className="cursor-pointer flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <option value="open">Open</option>
+                  <option value="open" >Open</option>
                   <option value="in-progress">In Progress</option>
                   <option value="resolved">Resolved</option>
                 </select>
@@ -425,7 +464,7 @@ export default async function TicketPage({
                 </p>
               </div>
 
-              <Button type="submit" className="h-11 w-full">
+              <Button type="submit" className="h-11 w-full cursor-pointer">
                 Save Status
               </Button>
 
@@ -435,16 +474,6 @@ export default async function TicketPage({
 
         {/* Footer navigation */}
         <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-between">
-
-          <Button
-            variant="outline"
-            className="h-11 sm:min-w-32"
-          >
-            <Link href="/tickets">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Tickets
-            </Link>
-          </Button>
 
           <div className="flex items-center justify-center gap-2 text-center">
             <Headset className="h-4 w-4 text-muted-foreground" />

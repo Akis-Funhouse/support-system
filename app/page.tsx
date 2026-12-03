@@ -15,7 +15,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 
 import {
-  ArrowRight,
   Ticket,
   Users,
   UserRound,
@@ -69,10 +68,6 @@ export default async function ItSystem() {
                     <CardTitle className="text-xl">
                       Support Tickets
                     </CardTitle>
-
-                    <Badge variant="outline">
-                      Support
-                    </Badge>
                   </div>
 
                   <CardDescription className="leading-relaxed">
@@ -86,6 +81,7 @@ export default async function ItSystem() {
             <CardContent className="flex flex-col gap-3 bg-card px-6 py-7 sm:px-8 sm:py-8">
 
               <Button className="h-11 w-full">
+                <Plus className="h-4 w-4"/>
                 <Link href="/tickets/new">
                   Create a New Ticket
                 </Link>
@@ -95,6 +91,7 @@ export default async function ItSystem() {
                 variant="outline"
                 className="h-11 w-full"
               >
+                <Info className="h-4 w-4"/>
                 <Link href="/tickets">
                   View All Tickets
                 </Link>
@@ -116,15 +113,10 @@ export default async function ItSystem() {
                     <CardTitle className="text-xl">
                       Registered Users
                     </CardTitle>
-
-                    <Badge variant="secondary">
-                      {allUsers.length} Users
-                    </Badge>
                   </div>
 
                   <CardDescription className="leading-relaxed">
-                    View all users currently registered in the IT
-                    support system.
+                    The amount of users that are currently registered in the IT support system.
                   </CardDescription>
                 </div>
               </div>
@@ -165,13 +157,9 @@ export default async function ItSystem() {
               </div>
 
               <p className="mt-1 text-sm text-muted-foreground">
-                Users currently stored in the database.
+                Current registered users.
               </p>
             </div>
-
-            <Badge variant="outline" className="w-fit">
-              {allUsers.length} Total Users
-            </Badge>
           </div>
 
           {/* Empty state */}
@@ -225,9 +213,6 @@ export default async function ItSystem() {
 
                   <CardContent className="border-t bg-card px-5 py-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-muted-foreground">
-                        Registered User
-                      </span>
 
                       <Badge variant="secondary" className="text-xs">
                         Active

@@ -1,4 +1,3 @@
-
 "use server";
 
 import { db } from "@/db";
@@ -10,75 +9,57 @@ import { revalidatePath } from "next/cache";
 export async function createTicket(formData: FormData) {
   const title = formData.get("title");
   const description = formData.get("description");
-  const name = formData.get("name");
-  const email = formData.get("email");
+  const userId = formData.get("userId");
   const categoryId = formData.get("categoryId");
 
   if (
     typeof title !== "string" ||
     typeof description !== "string" ||
-    typeof name !== "string" ||
-    typeof email !== "string" ||
+    typeof userId !== "string" ||
     typeof categoryId !== "string" ||
     !title.trim() ||
     !description.trim() ||
-    !name.trim() ||
-    !email.trim() ||
+    !userId ||
     !categoryId
   ) {
     redirect("/tickets/new?error=missing");
   }
 
-  const userName = name.trim();
-  const userEmail = email.trim().toLowerCase();
+  const userIdNumber = Number(userId);
   const categoryIdNumber = Number(categoryId);
 
   if (
-    userName.length > 100 ||
-    userEmail.length > 255 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail) ||
+    !Number.isSafeInteger(userIdNumber) ||
+    userIdNumber < 1 ||
     !Number.isSafeInteger(categoryIdNumber) ||
-    categoryIdNumber < 1
+    categoryIdNumber < 1 ||
+    title.trim().length > 200
   ) {
     redirect("/tickets/new?error=invalid");
   }
 
-  // Check if the user already exists
+  // Check that the selected user already exists
   const existingUser = await db
-    .select()
+    .select({ id: users.id })
     .from(users)
-    .where(eq(users.email, userEmail))
+    .where(eq(users.id, userIdNumber))
     .limit(1);
 
-  let userId: number;
-
-  if (existingUser.length > 0) {
-    // Use existing user
-    userId = existingUser[0].id;
-  } else {
-    // Create a new user
-    const newUser = await db
-      .insert(users)
-      .values({
-        name: userName,
-        email: userEmail,
-      })
-      .returning({ id: users.id });
-
-    userId = newUser[0].id;
+  if (existingUser.length === 0) {
+    redirect("/tickets/new?error=user");
   }
 
-  // Create the ticket
-await db.insert(tickets).values({
-  title: title.trim(),
-  description: description.trim(),
-  userId: userId,
-  categoryId: categoryIdNumber,
-});
+  // Create the ticket using the existing user's ID
+  await db.insert(tickets).values({
+    title: title.trim(),
+    description: description.trim(),
+    userId: userIdNumber,
+    categoryId: categoryIdNumber,
+  });
 
-// Refresh cached pages
-revalidatePath("/");
-revalidatePath("/tickets");
+  // Refresh cached pages
+  revalidatePath("/");
+  revalidatePath("/tickets");
 
-redirect("/tickets");
+  redirect("/tickets");
 }
