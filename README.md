@@ -5,7 +5,7 @@ This app is a ticket support-system where a user can create a ticket to request 
 ### whats used
 
 - Next.js with react and typescript
-- Tailwind CSS with Shadcn/ui
+- Tailwind CSS with Shadcn/ui and lucide react for icons
 - postgreSQL
 - Drizzle-kit
 - docker
@@ -14,10 +14,10 @@ This app is a ticket support-system where a user can create a ticket to request 
 
 ### Functions
 
-- You can create a ticket, give it a title, description, who reported it and then the category
-- At / you can view the registered users, get to create a ticket or to view all tickets
-- At /ticket you can look at all of the tickets created. You can click on a ticket to check its information, along with updating its status to Open, In progress or Resolved
-- you can comment on a ticket, and it'll only show up for the ticket you commented on
+- On the main dashboard you can view registered users along with buttons to create a new ticket or go the the tickets dashboard
+- On the ticket dashboard you can see all tickets and their current status. You can even delete tickets if needed. You can also create a new ticket from the ticket dashboard
+- When creating a new ticket, you can give it a title, description, the category and who reported it
+- when you click on a ticket you can view its info. You can add and delete comments on the ticket, you can also change the tickets status
 
 ##
 
