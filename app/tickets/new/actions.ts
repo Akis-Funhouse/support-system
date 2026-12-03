@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { tickets, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 export async function createTicket(formData: FormData) {
   const title = formData.get("title");
@@ -68,12 +69,16 @@ export async function createTicket(formData: FormData) {
   }
 
   // Create the ticket
-  await db.insert(tickets).values({
-    title: title.trim(),
-    description: description.trim(),
-    userId: userId,
-    categoryId: categoryIdNumber,
-  });
+await db.insert(tickets).values({
+  title: title.trim(),
+  description: description.trim(),
+  userId: userId,
+  categoryId: categoryIdNumber,
+});
 
-  redirect("/tickets");
+// Refresh cached pages
+revalidatePath("/");
+revalidatePath("/tickets");
+
+redirect("/tickets");
 }
