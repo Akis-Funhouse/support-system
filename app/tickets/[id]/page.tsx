@@ -1,3 +1,4 @@
+
 import { db } from "@/db";
 import { tickets, users, categories, comments } from "@/db/schema";
 import { updateTicketStatus, createComment } from "./actions";
@@ -18,6 +19,20 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
+
+import {
+  ArrowLeft,
+  Ticket,
+  FileText,
+  MessageSquare,
+  UserRound,
+  Tag,
+  CalendarDays,
+  Headset,
+  ClipboardList,
+  Send,
+  Clock,
+} from "lucide-react";
 
 export const instant = false;
 
@@ -63,296 +78,382 @@ export default async function TicketPage({
 
   const status = ticket.status ?? "open";
 
-  return (
-    <main className="min-h-screen bg-muted/40 px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-5xl">
+  const statusLabel =
+    status === "in-progress"
+      ? "In Progress"
+      : status === "resolved"
+      ? "Resolved"
+      : "Open";
 
-        <div className="mb-6">
-          <Button variant="ghost" className="-ml-3">
+  const statusVariant =
+    status === "resolved"
+      ? "default"
+      : status === "in-progress"
+      ? "secondary"
+      : "outline";
+
+  return (
+    <main className="min-h-screen bg-muted/40 px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-3xl">
+
+        {/* Back navigation */}
+        <div className="mb-8">
+          <Button
+            variant="ghost"
+            className="-ml-3 text-muted-foreground hover:text-foreground"
+          >
             <Link href="/tickets">
-              ← Back to tickets
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to tickets
             </Link>
           </Button>
         </div>
 
-        <div className="mb-8">
-          <Badge variant="secondary" className="mb-3">
+        {/* Page heading */}
+        <div className="mb-8 space-y-3">
+          <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+            <Headset className="h-3.5 w-3.5" />
             IT Department
           </Badge>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="mb-2 text-sm text-muted-foreground">
-                Support Ticket #{ticket.id}
-              </p>
-
-              <h1 className="text-3xl font-bold tracking-tight">
-                {ticket.title}
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Ticket Details
               </h1>
 
-              <p className="mt-2 text-sm text-muted-foreground">
-                Ticket details and support conversation.
+              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+                View your support request, follow updates, and communicate
+                with the IT support team.
               </p>
             </div>
 
             <Badge
-              variant={
-                status === "resolved"
-                  ? "default"
-                  : status === "in-progress"
-                  ? "secondary"
-                  : "outline"
-              }
-              className="w-fit px-4 py-1.5 text-sm"
+              variant={statusVariant}
+              className="w-fit px-3 py-1.5 text-sm"
             >
-              {status === "in-progress"
-                ? "In Progress"
-                : status === "resolved"
-                ? "Resolved"
-                : "Open"}
+              {statusLabel}
             </Badge>
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        {/* Ticket overview */}
+        <Card className="mb-6 overflow-hidden border shadow-sm">
+          <CardHeader className="border-b bg-background px-6 py-6 sm:px-8">
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Ticket className="h-5 w-5" />
+              </div>
 
-          <div className="space-y-6 lg:col-span-2">
+              <div className="min-w-0 space-y-1">
+                <CardDescription>
+                  Support Ticket #{ticket.id}
+                </CardDescription>
 
-            <Card className="border-0 shadow-md">
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  Description
+                <CardTitle className="text-xl wrap-break-words">
+                  {ticket.title}
                 </CardTitle>
 
-                <CardDescription>
-                  Details about the reported issue.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent>
-                <p className="whitespace-pre-wrap leading-7 text-muted-foreground">
-                  {ticket.description}
+                <p className="text-sm text-muted-foreground">
+                  Submitted on {ticket.createdAt.toLocaleString("sv-SE")}
                 </p>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+          </CardHeader>
 
-            <Card className="border-0 shadow-md">
-              <CardHeader>
+          <CardContent className="bg-card px-6 py-7 sm:px-8 sm:py-8">
+            <section className="space-y-5">
+
+              <div className="flex items-center gap-2 border-b pb-3">
+                <FileText className="h-4 w-4 text-primary" />
+
+                <h3 className="text-sm font-semibold">
+                  Issue Description
+                </h3>
+              </div>
+
+              <p className="whitespace-pre-wrap text-sm leading-7 text-muted-foreground">
+                {ticket.description}
+              </p>
+
+            </section>
+          </CardContent>
+        </Card>
+
+        {/* Ticket information */}
+        <Card className="mb-6 overflow-hidden border shadow-sm">
+          <CardHeader className="border-b bg-background px-6 py-6 sm:px-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <ClipboardList className="h-5 w-5" />
+              </div>
+
+              <div className="space-y-1">
                 <CardTitle className="text-xl">
-                  Comments
-                </CardTitle>
-
-                <CardDescription>
-                  View and participate in the support conversation.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="space-y-6">
-
-                {allComments.length === 0 ? (
-                  <div className="rounded-lg border border-dashed bg-muted/20 px-4 py-10 text-center">
-                    <h3 className="font-semibold">
-                      No comments yet
-                    </h3>
-
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Be the first to add a comment to this ticket.
-                    </p>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {allComments.map((comment) => (
-                      <div
-                        key={comment.id}
-                        className="rounded-xl border bg-background p-4"
-                      >
-                        <div className="mb-3 flex items-center justify-between gap-3">
-                          <Badge variant="outline">
-                            Comment
-                          </Badge>
-
-                          <span className="text-xs text-muted-foreground">
-                            {comment.createdAt.toLocaleString("sv-SE")}
-                          </span>
-                        </div>
-
-                        <p className="whitespace-pre-wrap text-sm leading-7">
-                          {comment.content}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <Separator />
-
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="font-semibold">
-                      Add a comment
-                    </h3>
-
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Write a message about this support ticket.
-                    </p>
-                  </div>
-
-                  <form
-                    action={createComment}
-                    className="space-y-4"
-                  >
-                    <input
-                      type="hidden"
-                      name="ticketId"
-                      value={ticket.id}
-                    />
-
-                    <Textarea
-                      name="content"
-                      placeholder="Write your comment here..."
-                      required
-                      rows={4}
-                      className="resize-y bg-background"
-                    />
-
-                    <div className="flex justify-end">
-                      <Button type="submit">
-                        Add Comment
-                      </Button>
-                    </div>
-                  </form>
-                </div>
-
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="space-y-6">
-
-            <Card className="border-0 shadow-md">
-              <CardHeader>
-                <CardTitle className="text-lg">
                   Ticket Information
                 </CardTitle>
 
                 <CardDescription>
-                  Overview of this support ticket.
+                  Additional information about this support request.
                 </CardDescription>
-              </CardHeader>
+              </div>
+            </div>
+          </CardHeader>
 
-              <CardContent className="space-y-5">
+          <CardContent className="bg-card px-6 py-7 sm:px-8 sm:py-8">
+            <div className="grid gap-6 sm:grid-cols-2">
 
-                <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Ticket className="h-4 w-4" />
+                  <p className="text-xs font-medium uppercase tracking-wide">
                     Ticket ID
                   </p>
-
-                  <p className="font-semibold">
-                    #{ticket.id}
-                  </p>
                 </div>
 
-                <Separator />
+                <p className="font-semibold">#{ticket.id}</p>
+              </div>
 
-                <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Tag className="h-4 w-4" />
+                  <p className="text-xs font-medium uppercase tracking-wide">
                     Category
                   </p>
-
-                  <p className="font-medium">
-                    {ticket.categoryName}
-                  </p>
                 </div>
 
-                <Separator />
+                <p className="font-semibold">{ticket.categoryName}</p>
+              </div>
 
-                <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <CalendarDays className="h-4 w-4" />
+                  <p className="text-xs font-medium uppercase tracking-wide">
                     Created
                   </p>
-
-                  <p className="font-medium">
-                    {ticket.createdAt.toLocaleString("sv-SE")}
-                  </p>
                 </div>
 
-                <Separator />
+                <p className="text-sm font-medium">
+                  {ticket.createdAt.toLocaleString("sv-SE")}
+                </p>
+              </div>
 
-                <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <UserRound className="h-4 w-4" />
+                  <p className="text-xs font-medium uppercase tracking-wide">
                     Reported By
                   </p>
-
-                  <p className="font-medium">
-                    {ticket.userName}
-                  </p>
-
-                  <p className="mt-1 break-all text-sm text-muted-foreground">
-                    {ticket.userEmail}
-                  </p>
                 </div>
 
-              </CardContent>
-            </Card>
+                <p className="font-semibold">{ticket.userName}</p>
 
-            <Card className="border-0 shadow-md">
-              <CardHeader>
-                <CardTitle className="text-lg">
-                  Update Status
+                <p className="break-all text-sm text-muted-foreground">
+                  {ticket.userEmail}
+                </p>
+              </div>
+
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Comments */}
+        <Card className="mb-6 overflow-hidden border shadow-sm">
+          <CardHeader className="border-b bg-background px-6 py-6 sm:px-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <MessageSquare className="h-5 w-5" />
+              </div>
+
+              <div className="space-y-1">
+                <CardTitle className="text-xl">
+                  Support Conversation
                 </CardTitle>
 
                 <CardDescription>
-                  Change the current status of this ticket.
+                  View comments and communicate with the support team.
                 </CardDescription>
-              </CardHeader>
+              </div>
+            </div>
+          </CardHeader>
 
-              <CardContent>
-                <form
-                  action={updateTicketStatus}
-                  className="space-y-4"
-                >
-                  <input
-                    type="hidden"
-                    name="ticketId"
-                    value={ticket.id}
-                  />
+          <CardContent className="bg-card px-6 py-7 sm:px-8 sm:py-8 space-y-7">
 
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="status"
-                      className="text-sm font-medium"
+            <section className="space-y-5">
+
+              <div className="flex items-center gap-2 border-b pb-3">
+                <MessageSquare className="h-4 w-4 text-primary" />
+
+                <h3 className="text-sm font-semibold">
+                  Comments ({allComments.length})
+                </h3>
+              </div>
+
+              {allComments.length === 0 ? (
+                <div className="rounded-lg border border-dashed bg-muted/30 px-4 py-10 text-center">
+                  <MessageSquare className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
+
+                  <h3 className="font-semibold">
+                    No comments yet
+                  </h3>
+
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Be the first to add a comment to this ticket.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {allComments.map((comment) => (
+                    <div
+                      key={comment.id}
+                      className="rounded-lg border bg-background p-4"
                     >
-                      Ticket Status
-                    </label>
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                        <Badge variant="outline" className="gap-1.5">
+                          <MessageSquare className="h-3 w-3" />
+                          Comment
+                        </Badge>
 
-                    <select
-                      id="status"
-                      name="status"
-                      defaultValue={status}
-                      className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <option value="open">Open</option>
-                      <option value="in-progress">In Progress</option>
-                      <option value="resolved">Resolved</option>
-                    </select>
-                  </div>
+                        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <Clock className="h-3 w-3" />
+                          {comment.createdAt.toLocaleString("sv-SE")}
+                        </span>
+                      </div>
 
-                  <Button type="submit" className="w-full">
-                    Save Status
+                      <p className="whitespace-pre-wrap text-sm leading-7">
+                        {comment.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+            </section>
+
+            <Separator />
+
+            {/* Add comment */}
+            <section className="space-y-5">
+
+              <div className="flex items-center gap-2 border-b pb-3">
+                <Send className="h-4 w-4 text-primary" />
+
+                <h3 className="text-sm font-semibold">
+                  Add a Comment
+                </h3>
+              </div>
+
+              <p className="text-sm leading-6 text-muted-foreground">
+                Have something to add? Write a message to the IT support team.
+              </p>
+
+              <form action={createComment} className="space-y-4">
+                <input
+                  type="hidden"
+                  name="ticketId"
+                  value={ticket.id}
+                />
+
+                <Textarea
+                  name="content"
+                  placeholder="Write your comment here..."
+                  required
+                  rows={5}
+                  className="min-h-32 resize-y bg-background leading-relaxed"
+                />
+
+                <div className="flex justify-end">
+                  <Button type="submit" className="h-11">
+                    <Send className="mr-2 h-4 w-4" />
+                    Add Comment
                   </Button>
-                </form>
-              </CardContent>
-            </Card>
+                </div>
+              </form>
 
-          </div>
-        </div>
+            </section>
 
-        <div className="mt-8 border-t pt-6">
-          <Button variant="outline">
+          </CardContent>
+        </Card>
+
+        {/* Update status */}
+        <Card className="mb-6 overflow-hidden border shadow-sm">
+          <CardHeader className="border-b bg-background px-6 py-6 sm:px-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <ClipboardList className="h-5 w-5" />
+              </div>
+
+              <div className="space-y-1">
+                <CardTitle className="text-xl">
+                  Update Ticket Status
+                </CardTitle>
+
+                <CardDescription>
+                  Change the current status of this support request.
+                </CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+
+          <CardContent className="bg-card px-6 py-7 sm:px-8 sm:py-8">
+            <form action={updateTicketStatus} className="space-y-5">
+
+              <input
+                type="hidden"
+                name="ticketId"
+                value={ticket.id}
+              />
+
+              <div className="space-y-2">
+                <label htmlFor="status" className="text-sm font-medium">
+                  Ticket Status
+                </label>
+
+                <select
+                  id="status"
+                  name="status"
+                  defaultValue={status}
+                  className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <option value="open">Open</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="resolved">Resolved</option>
+                </select>
+
+                <p className="text-xs text-muted-foreground">
+                  Select the appropriate status for this ticket.
+                </p>
+              </div>
+
+              <Button type="submit" className="h-11 w-full">
+                Save Status
+              </Button>
+
+            </form>
+          </CardContent>
+        </Card>
+
+        {/* Footer navigation */}
+        <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-between">
+
+          <Button
+            variant="outline"
+            className="h-11 sm:min-w-32"
+          >
             <Link href="/tickets">
-              ← Back to Tickets
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Tickets
             </Link>
           </Button>
+
+          <div className="flex items-center justify-center gap-2 text-center">
+            <Headset className="h-4 w-4 text-muted-foreground" />
+
+            <p className="text-xs text-muted-foreground">
+              Need help? Contact your IT support team.
+            </p>
+          </div>
+
         </div>
 
       </div>

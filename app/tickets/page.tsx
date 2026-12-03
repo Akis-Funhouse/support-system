@@ -15,6 +15,21 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
+import {
+  ArrowRight,
+  Ticket,
+  Plus,
+  Headset,
+  Clock,
+  CheckCircle2,
+  AlertCircle,
+  CalendarDays,
+  UserRound,
+  Tag,
+  ClipboardList,
+  Inbox,
+} from "lucide-react";
+
 export const instant = false;
 
 export default async function TicketsPage() {
@@ -46,113 +61,188 @@ export default async function TicketsPage() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-muted/40 px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-muted/40 px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-5xl">
 
-        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <Badge variant="secondary" className="mb-3">
-              IT Department
-            </Badge>
+        {/* Page heading */}
+        <div className="mb-8 space-y-3">
+          <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+            <Headset className="h-3.5 w-3.5" />
+            IT Department
+          </Badge>
 
-            <h1 className="text-3xl font-bold tracking-tight">
-              Support Tickets
-            </h1>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Support Tickets
+              </h1>
 
-            <p className="mt-2 text-muted-foreground">
-              View and manage all reported support tickets.
-            </p>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+                View and manage all reported support tickets.
+                Track progress and stay updated on reported issues.
+              </p>
+            </div>
+
+            <Button className="h-11 shrink-0">
+              <Link href="/tickets/new">
+                Create New Ticket
+              </Link>
+            </Button>
           </div>
-
-          <Button>
-            <Link href="/tickets/new">
-              + Create New Ticket
-            </Link>
-          </Button>
         </div>
 
-        <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Ticket statistics */}
+        <section className="mb-10 space-y-5">
 
-          <Card className="border-0 shadow-sm">
-            <CardHeader className="pb-2">
-              <CardDescription>
-                Total Tickets
-              </CardDescription>
+          <div className="flex items-center gap-2 border-b pb-3">
+            <ClipboardList className="h-4 w-4 text-primary" />
 
-              <CardTitle className="text-3xl">
-                {allTickets.length}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-
-          <Card className="border-0 shadow-sm">
-            <CardHeader className="pb-2">
-              <CardDescription>
-                Open
-              </CardDescription>
-
-              <CardTitle className="text-3xl">
-                {openTickets}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-
-          <Card className="border-0 shadow-sm">
-            <CardHeader className="pb-2">
-              <CardDescription>
-                In Progress
-              </CardDescription>
-
-              <CardTitle className="text-3xl">
-                {inProgressTickets}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-
-          <Card className="border-0 shadow-sm">
-            <CardHeader className="pb-2">
-              <CardDescription>
-                Resolved
-              </CardDescription>
-
-              <CardTitle className="text-3xl">
-                {resolvedTickets}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-
-        </div>
-
-        <section>
-          <div className="mb-5">
-            <h2 className="text-2xl font-bold tracking-tight">
-              All Tickets
+            <h2 className="text-sm font-semibold">
+              Ticket Overview
             </h2>
-
-            <p className="mt-1 text-sm text-muted-foreground">
-              Recently reported support issues.
-            </p>
           </div>
 
-          {allTickets.length === 0 ? (
-            <Card className="border-dashed shadow-none">
-              <CardContent className="flex flex-col items-center justify-center py-16 text-center">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-muted">
-                  <span className="text-2xl">📋</span>
+            {/* Total tickets */}
+            <Card className="overflow-hidden border shadow-sm">
+              <CardHeader className="bg-background px-5 py-5">
+                <div className="flex items-center justify-between">
+                  <CardDescription className="font-medium">
+                    Total Tickets
+                  </CardDescription>
+
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Ticket className="h-4 w-4" />
+                  </div>
+                </div>
+
+                <CardTitle className="text-3xl font-bold tracking-tight">
+                  {allTickets.length}
+                </CardTitle>
+
+                <p className="text-xs text-muted-foreground">
+                  All reported tickets
+                </p>
+              </CardHeader>
+            </Card>
+
+            {/* Open tickets */}
+            <Card className="overflow-hidden border shadow-sm">
+              <CardHeader className="bg-background px-5 py-5">
+                <div className="flex items-center justify-between">
+                  <CardDescription className="font-medium">
+                    Open
+                  </CardDescription>
+
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                    <AlertCircle className="h-4 w-4" />
+                  </div>
+                </div>
+
+                <CardTitle className="text-3xl font-bold tracking-tight">
+                  {openTickets}
+                </CardTitle>
+
+                <p className="text-xs text-muted-foreground">
+                  Waiting for support
+                </p>
+              </CardHeader>
+            </Card>
+
+            {/* In progress */}
+            <Card className="overflow-hidden border shadow-sm">
+              <CardHeader className="bg-background px-5 py-5">
+                <div className="flex items-center justify-between">
+                  <CardDescription className="font-medium">
+                    In Progress
+                  </CardDescription>
+
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Clock className="h-4 w-4" />
+                  </div>
+                </div>
+
+                <CardTitle className="text-3xl font-bold tracking-tight">
+                  {inProgressTickets}
+                </CardTitle>
+
+                <p className="text-xs text-muted-foreground">
+                  Currently being handled
+                </p>
+              </CardHeader>
+            </Card>
+
+            {/* Resolved */}
+            <Card className="overflow-hidden border shadow-sm">
+              <CardHeader className="bg-background px-5 py-5">
+                <div className="flex items-center justify-between">
+                  <CardDescription className="font-medium">
+                    Resolved
+                  </CardDescription>
+
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </div>
+                </div>
+
+                <CardTitle className="text-3xl font-bold tracking-tight">
+                  {resolvedTickets}
+                </CardTitle>
+
+                <p className="text-xs text-muted-foreground">
+                  Successfully resolved
+                </p>
+              </CardHeader>
+            </Card>
+
+          </div>
+        </section>
+
+        {/* All tickets */}
+        <section className="space-y-5">
+
+          <div className="flex flex-col gap-2 border-b pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <Ticket className="h-5 w-5 text-primary" />
+
+                <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+                  All Tickets
+                </h2>
+              </div>
+
+              <p className="mt-1 text-sm text-muted-foreground">
+                Recently reported support issues.
+              </p>
+            </div>
+
+            <Badge variant="outline" className="w-fit">
+              {allTickets.length} Total Tickets
+            </Badge>
+          </div>
+
+          {/* Empty state */}
+          {allTickets.length === 0 ? (
+            <Card className="overflow-hidden border shadow-sm">
+              <CardContent className="flex flex-col items-center justify-center bg-card px-6 py-14 text-center">
+
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Inbox className="h-7 w-7" />
                 </div>
 
                 <h3 className="text-lg font-semibold">
                   No support tickets found
                 </h3>
 
-                <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+                <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
                   There are currently no reported issues.
                   Create your first support ticket to get started.
                 </p>
 
-                <Button className="mt-6">
+                <Button className="mt-6 h-11">
                   <Link href="/tickets/new">
+                    <Plus className="mr-2 h-4 w-4" />
                     Create New Ticket
                   </Link>
                 </Button>
@@ -160,10 +250,26 @@ export default async function TicketsPage() {
               </CardContent>
             </Card>
           ) : (
+
+            /* Ticket cards */
             <div className="grid gap-4">
 
               {allTickets.map((ticket) => {
                 const status = ticket.status ?? "open";
+
+                const statusLabel =
+                  status === "in-progress"
+                    ? "In Progress"
+                    : status === "resolved"
+                    ? "Resolved"
+                    : "Open";
+
+                const statusVariant =
+                  status === "resolved"
+                    ? "default"
+                    : status === "in-progress"
+                    ? "secondary"
+                    : "outline";
 
                 return (
                   <Link
@@ -171,79 +277,104 @@ export default async function TicketsPage() {
                     key={ticket.id}
                     className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <Card className="border-0 shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring">
+                    <Card className="overflow-hidden border shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring">
 
-                      <CardHeader className="space-y-3">
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <CardHeader className="border-b bg-background px-5 py-5 sm:px-6">
 
-                          <div className="space-y-1">
-                            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                              Ticket #{ticket.id}
-                            </p>
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 
-                            <CardTitle className="text-lg transition-colors group-hover:text-primary sm:text-xl">
-                              {ticket.title}
-                            </CardTitle>
+                          <div className="flex min-w-0 items-start gap-3">
+
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                              <Ticket className="h-5 w-5" />
+                            </div>
+
+                            <div className="min-w-0 space-y-1">
+
+                              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                                Support Ticket #{ticket.id}
+                              </p>
+
+                              <CardTitle className="wrap-break-words text-lg transition-colors group-hover:text-primary sm:text-xl">
+                                {ticket.title}
+                              </CardTitle>
+
+                            </div>
                           </div>
 
                           <Badge
-                            variant={
-                              status === "resolved"
-                                ? "default"
-                                : status === "in-progress"
-                                ? "secondary"
-                                : "outline"
-                            }
-                            className="w-fit px-3 py-1"
+                            variant={statusVariant}
+                            className="w-fit shrink-0 px-3 py-1"
                           >
-                            {status === "in-progress"
-                              ? "In Progress"
-                              : status === "resolved"
-                              ? "Resolved"
-                              : "Open"}
+                            {statusLabel}
                           </Badge>
 
                         </div>
 
-                        <CardDescription className="line-clamp-2 leading-relaxed">
+                        <CardDescription className="line-clamp-2 leading-6">
                           {ticket.description}
                         </CardDescription>
+
                       </CardHeader>
 
-                      <CardContent>
-                        <div className="grid gap-4 border-t pt-4 text-sm sm:grid-cols-3">
+                      <CardContent className="bg-card px-5 py-5 sm:px-6">
 
-                          <div>
-                            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                              Category
-                            </p>
+                        <div className="grid gap-5 sm:grid-cols-3">
 
-                            <p className="font-medium">
+                          {/* Category */}
+                          <div className="space-y-1.5">
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <Tag className="h-3.5 w-3.5" />
+
+                              <p className="text-xs font-medium uppercase tracking-wide">
+                                Category
+                              </p>
+                            </div>
+
+                            <p className="text-sm font-medium">
                               {ticket.categoryName}
                             </p>
                           </div>
 
-                          <div>
-                            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                              Reported by
-                            </p>
+                          {/* Reporter */}
+                          <div className="space-y-1.5">
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <UserRound className="h-3.5 w-3.5" />
 
-                            <p className="font-medium">
+                              <p className="text-xs font-medium uppercase tracking-wide">
+                                Reported By
+                              </p>
+                            </div>
+
+                            <p className="text-sm font-medium">
                               {ticket.userName}
                             </p>
                           </div>
 
-                          <div>
-                            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                              Created
-                            </p>
+                          {/* Created */}
+                          <div className="space-y-1.5">
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <CalendarDays className="h-3.5 w-3.5" />
 
-                            <p className="font-medium">
+                              <p className="text-xs font-medium uppercase tracking-wide">
+                                Created
+                              </p>
+                            </div>
+
+                            <p className="text-sm font-medium">
                               {ticket.createdAt.toLocaleString("sv-SE")}
                             </p>
                           </div>
 
                         </div>
+
+                        <div className="mt-5 flex items-center justify-end border-t pt-4">
+                          <span className="flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary">
+                            View Ticket
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          </span>
+                        </div>
+
                       </CardContent>
 
                     </Card>
@@ -253,14 +384,29 @@ export default async function TicketsPage() {
 
             </div>
           )}
+
         </section>
 
-        <div className="mt-8 border-t pt-6">
-          <Button variant="outline">
+        {/* Footer navigation */}
+        <div className="mt-10 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+
+          <Button
+            variant="outline"
+            className="h-11 sm:min-w-32"
+          >
             <Link href="/">
-              ← Back to Dashboard
+              Back to Dashboard
             </Link>
           </Button>
+
+          <div className="flex items-center justify-center gap-2 text-center">
+            <Headset className="h-4 w-4 text-muted-foreground" />
+
+            <p className="text-xs text-muted-foreground">
+              Need help? Contact your IT support team.
+            </p>
+          </div>
+
         </div>
 
       </div>
